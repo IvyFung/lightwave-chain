@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eed52670f69253e4796ac65d363cc361, type: 3}
+  m_Name: Level_2
+  m_EditorClassIdentifier: 
+  levelName: Level_2
+  lighthouses:
+  - index: 2
+    name: Top_1
+    side: Top
+    position: {x: 165, y: 1185}
+  - index: 0
+    name: Bottom_0
+    side: Bottom
+    position: {x: 165, y: 275}
+  - index: 1
+    name: Left_1
+    side: Left
+    position: {x: 75, y: 1052.5}
+  - index: 2
+    name: Right_2
+    side: Right
+    position: {x: 645, y: 1052.5}
+  - index: 3
+    name: Top_3
+    side: Top
+    position: {x: 295, y: 1185}
+  - index: B
+    name: Bottom_B
+    side: Bottom
+    position: {x: 295, y: 275}
+  - index: A
+    name: Left_A
+    side: Left
+    position: {x: 75, y: 837.5}
+  - index: B
+    name: Right_B
+    side: Right
+    position: {x: 645, y: 837.5}
+  - index: A
+    name: Top_A
+    side: Top
+    position: {x: 425, y: 1185}
+  - index: D
+    name: Bottom_D
+    side: Bottom
+    position: {x: 425, y: 275}
+  - index: 2
+    name: Left_2
+    side: Left
+    position: {x: 75, y: 622.5}
+  - index: C
+    name: Right_C
+    side: Right
+    position: {x: 645, y: 622.5}
+  - index: 0
+    name: Top_0
+    side: Top
+    position: {x: 555, y: 1185}
+  - index: 3
+    name: Bottom_3
+    side: Bottom
+    position: {x: 555, y: 275}
+  - index: D
+    name: Left_D
+    side: Left
+    position: {x: 75, y: 407.5}
+  - index: C
+    name: Right_C
+    side: Right
+    position: {x: 645, y: 407.5}
+  gridSize: 4
+  mirrorCount: 1
+  beamCount: 1

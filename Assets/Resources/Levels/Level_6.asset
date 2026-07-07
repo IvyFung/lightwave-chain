@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eed52670f69253e4796ac65d363cc361, type: 3}
+  m_Name: Level_6
+  m_EditorClassIdentifier: 
+  levelName: Level_6
+  lighthouses:
+  - index: 1
+    name: Top_1
+    side: Top
+    position: {x: -1.1448315, y: 2.0703125}
+  - index: 8
+    name: Bottom_8
+    side: Bottom
+    position: {x: -1.1448315, y: -2.8515625}
+  - index: 8
+    name: Left_8
+    side: Left
+    position: {x: -1.7217546, y: 1.3085938}
+  - index: 1
+    name: Right_1
+    side: Right
+    position: {x: 1.7217546, y: 1.3085938}
+  - index: 8
+    name: Top_8
+    side: Top
+    position: {x: -0.3816105, y: 2.0703125}
+  - index: 6
+    name: Bottom_6
+    side: Bottom
+    position: {x: -0.3816105, y: -2.8515625}
+  - index: 5
+    name: Left_5
+    side: Left
+    position: {x: -1.7217546, y: 0.17578125}
+  - index: 2
+    name: Right_2
+    side: Right
+    position: {x: 1.7217546, y: 0.17578125}
+  - index: 6
+    name: Top_6
+    side: Top
+    position: {x: 0.3816104, y: 2.0703125}
+  - index: 5
+    name: Bottom_5
+    side: Bottom
+    position: {x: 0.3816104, y: -2.8515625}
+  - index: 2
+    name: Left_2
+    side: Left
+    position: {x: -1.7217546, y: -0.95703125}
+  - index: 3
+    name: Right_3
+    side: Right
+    position: {x: 1.7217546, y: -0.95703125}
+  - index: 7
+    name: Top_7
+    side: Top
+    position: {x: 1.1448317, y: 2.0703125}
+  - index: 4
+    name: Bottom_4
+    side: Bottom
+    position: {x: 1.1448317, y: -2.8515625}
+  - index: 4
+    name: Left_4
+    side: Left
+    position: {x: -1.7217546, y: -2.0898438}
+  - index: 3
+    name: Right_3
+    side: Right
+    position: {x: 1.7217546, y: -2.0898438}
+  gridSize: 4
+  mirrorCount: 1
+  beamCount: 1

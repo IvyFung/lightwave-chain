@@ -1,0 +1,25 @@
+# Unity Library & Temp
+/Library/
+/Temp/
+/Obj/
+/UserSettings/
+
+# Build Output
+/Build/
+/Builds/
+/Export/
+
+# Visual Studio / Rider
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Package cache
+PackageCache/
