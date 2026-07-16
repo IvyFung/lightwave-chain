@@ -2,6 +2,7 @@
 /Library/
 /Temp/
 /Obj/
+/obj/
 /UserSettings/
 
 # Build Output
@@ -16,10 +17,13 @@
 *.suo
 *.user
 *.log
+.vsconfig
 
 # OS files
 .DS_Store
 Thumbs.db
+.opencode/
+openspec/
 
 # Package cache
 PackageCache/
