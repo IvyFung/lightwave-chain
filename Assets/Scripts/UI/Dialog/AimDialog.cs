@@ -13,7 +13,9 @@ public class AimDialog : Dialog
   protected override void Start()
   {
     Level levelData = GameController.Instance.levelData;
-    mirrorCount.text = "使用镜子: " + levelData.mirrorCount.ToString();
+    // 目标镜子数不再显示，隐藏镜子行
+    if (mirrorCount != null)
+      mirrorCount.gameObject.SetActive(false);
     beamCount.text = "发射光束: " + levelData.beamCount.ToString();
   }
 

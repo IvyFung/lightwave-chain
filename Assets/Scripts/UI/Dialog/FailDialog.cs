@@ -12,7 +12,9 @@ public class FailDialog : Dialog
 
   protected override void Start()
   {
-    mirrorCount.text = "最大使用镜子数: " + PrefabsSet.clearanceMirror;
+    // 目标镜子数不再显示，隐藏镜子行
+    if (mirrorCount != null)
+      mirrorCount.gameObject.SetActive(false);
     beamCount.text = "成功发射光束: " + PrefabsSet.clearanceBeam;
   }
 

@@ -52,12 +52,25 @@ public class Ray : MonoBehaviour
         StopCoroutine(kvp.Value);
     }
     activeBeamCoroutines.Clear();
+
     foreach (GameObject beam in activeBeamPaths.Keys.ToList()) // 使用 ToList 避免集合修改异常
     {
       if (beam != null) RemoveBeam(beam);
     }
     activeBeamPaths.Clear();
-    beamColors.AddRange(usedColors);
+
+    RestoreColorPool();
+  }
+
+  private void RestoreColorPool()
+  {
+    foreach (Color color in usedColors)
+    {
+      if (!beamColors.Contains(color))
+      {
+        beamColors.Add(color);
+      }
+    }
     usedColors.Clear();
   }
   // 移除光束
@@ -382,9 +395,15 @@ public class Ray : MonoBehaviour
   {
     if (beamColors.Count == 0)
     {
-      // 如果颜色用完了，可以重置或者随机返回一个
-      Debug.LogWarning("颜色池已用完！");
-      return Color.white;
+      if (usedColors.Count > 0)
+      {
+        RestoreColorPool();
+      }
+      else
+      {
+        Debug.LogWarning("颜色池已用完！");
+        return Color.white;
+      }
     }
 
     int index = Random.Range(0, beamColors.Count);

@@ -13,11 +13,15 @@ public class LayoutSetup
       float cellSize = Instance.cellSize;
       int gridSize = Instance.gridSize;
       Transform mirrorContainer = Instance.mirrorContainer;
+      if (mirrorContainer == null) return;
 
       Vector2 size = mirrorContainer.GetComponent<RectTransform>().rect.size;
 
       GridLayoutGroup layout = mirrorContainer.transform.GetComponent<GridLayoutGroup>();
-      layout.spacing = new Vector2((size.x - cellSize * gridSize) / gridSize, (size.y - cellSize * gridSize) / gridSize);
+      if (layout != null)
+      {
+        layout.spacing = new Vector2((size.x - cellSize * gridSize) / gridSize, (size.y - cellSize * gridSize) / gridSize);
+      }
     }
 
     PrefabsSet.progress++;
@@ -86,8 +90,11 @@ public class LayoutSetup
 
       foreach (var lighthouse in lighthouseContainers)
       {
+        if (lighthouse == null) continue;
         Vector2 size = lighthouse.GetComponent<RectTransform>().rect.size;
         GridLayoutGroup layout = lighthouse.transform.GetComponent<GridLayoutGroup>();
+        if (layout == null) continue;
+
         if (layout.startAxis == GridLayoutGroup.Axis.Horizontal)
         {
           layout.spacing = new Vector2((size.x - cellSize * gridSize) / gridSize, 0);
@@ -158,8 +165,11 @@ public class LayoutSetup
 
         foreach (var gridLine in gridLinesContainers)
         {
+          if (gridLine == null) continue;
           Vector2 size = gridLine.GetComponent<RectTransform>().rect.size;
           GridLayoutGroup layout = gridLine.transform.GetComponent<GridLayoutGroup>();
+          if (layout == null) continue;
+
           if (layout.startAxis == GridLayoutGroup.Axis.Horizontal)
           {
             layout.spacing = new Vector2((size.x - cellSize * gridSize) / gridSize, 0);

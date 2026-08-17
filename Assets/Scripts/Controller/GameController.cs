@@ -116,6 +116,8 @@ public class GameController : MonoBehaviour
   public void LoadLevel(int level, int gridSizeCount = 4, bool isLoadFile = true)
   {
     PrefabsSet.progress = 0;
+    ClearRuntimeLevelState();
+
     string levelName = "Level_" + level;
     string path = "Levels/" + levelName;
 
@@ -136,6 +138,15 @@ public class GameController : MonoBehaviour
       LoadingPanel.SetActive(false);
       if (!SaveManager.Instance.GetTutorial()) DialogController.instance.ShowDialog(DialogType.Aim);
     }
+  }
+
+  private void ClearRuntimeLevelState()
+  {
+    if (lighthouses != null)
+      lighthouses.Clear();
+
+    if (intersections != null)
+      intersections.Clear();
   }
 
   // ====== 1.创建“灯塔” ======
@@ -406,6 +417,7 @@ public class GameController : MonoBehaviour
     // 镜子容器清除
     LayoutSetup.ClearMirrors();
 
+    ClearRuntimeLevelState();
     PrefabsSet.progress = 0;
   }
 
@@ -416,8 +428,9 @@ public class GameController : MonoBehaviour
     {
       if (aimBeam != null)
         aimBeam.text = levelData.beamCount.ToString();
-      if (aimMirror != null)
-        aimMirror.text = levelData.mirrorCount.ToString();
+      // 目标镜子数不再对外显示，隐藏整个 Mirror 行（标签+数字）
+      if (aimMirror != null && aimMirror.transform.parent != null)
+        aimMirror.transform.parent.gameObject.SetActive(false);
     }
   }
 
@@ -455,31 +468,47 @@ public class GameController : MonoBehaviour
     return connectedBeamCount;
   }
   //  检查是否通关
-  public bool CheckLevelCompletion()
+  // 返回星星数，0 表示失败；成功/失败仅由光束数判定，星星按镜子用量分档
+  public int CheckLevelCompletion()
   {
     int usedMirrors = GetUsedMirrorCount();
     int connectedBeams = GetConnectedBeamCount();
 
-    bool mirrorsCorrect = usedMirrors <= levelData.mirrorCount;
     bool beamsCorrect = connectedBeams >= levelData.beamCount;
 
-    PrefabsSet.clearanceMirror = $"{usedMirrors}/{levelData.mirrorCount}";
     PrefabsSet.clearanceBeam = $"{connectedBeams}/{levelData.beamCount}";
 
-    if (mirrorsCorrect && beamsCorrect)
+    if (!beamsCorrect)
     {
-      SaveManager.Instance.UpdateLevelData(PrefabsSet.currentLevel, 3, 1f, connectedBeams, true);
-      //print($"🎉 {PrefabsSet.currentLevel}关卡完成！");
-      return true;
+      return 0;
     }
 
-    return false;
+    // 星星分档：镜子少于目标 3 星，等于目标 2 星，多于目标 1 星
+    int stars;
+    if (usedMirrors < levelData.mirrorCount)
+    {
+      stars = 3;
+    }
+    else if (usedMirrors == levelData.mirrorCount)
+    {
+      stars = 2;
+    }
+    else
+    {
+      stars = 1;
+    }
+
+    SaveManager.Instance.UpdateLevelData(PrefabsSet.currentLevel, stars, 1f, connectedBeams, true);
+    //print($"🎉 {PrefabsSet.currentLevel}关卡完成！");
+    return stars;
   }
   // ====== 通关 ======
   void GameCompleted()
   {
     isGame = false;
-    if (CheckLevelCompletion())
+    // 星星数大于 0 表示通关成功
+    int stars = CheckLevelCompletion();
+    if (stars > 0)
     {
       SaveManager.Instance.AddCoins(10);
       DialogController.instance.ShowDialog(DialogType.Win);
